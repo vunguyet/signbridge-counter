@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SignBridge Counter</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div><h1>SignBridge Counter</h1><p>Two-way, face-to-face communication for Deaf customers and front-desk staff.</p></div><span id="mode" class="badge">checking…</span></header>
+<main>
+<section class="card signer"><h2>1 · Deaf customer signs</h2><video id="cam" autoplay muted playsinline aria-label="Camera preview"></video>
+<div class="row"><button id="startCam">Start camera</button><button id="record" disabled>● Record sign clip</button><label>Upload clip <input id="upload" type="file" accept="video/*"></label></div>
+<label>IRIS 5 model <select id="model"><option>iris.5.glimpse</option><option>iris.5.glance</option><option selected>iris.5.view</option><option>iris.5.gaze</option></select></label>
+<p class="hint">Frame head, torso and both hands. Sign naturally — do not slow down. Video is sent to Sign-Speak only when you press translate.</p>
+<button id="translate" class="primary" disabled>Translate with Sign-Speak IRIS 5</button><div id="caption" aria-live="polite" class="caption">Caption will appear here.</div><div id="urgency"></div></section>
+<section class="card staff"><h2>2 · Staff replies in large text</h2><div id="big" aria-live="polite">How can I help you today?</div>
+<div class="phrases" id="phrases"></div><div class="row"><input id="reply" placeholder="Type a reply…" aria-label="Staff reply"><button id="speak">Show + speak</button></div>
+<h3>Conversation transcript</h3><ol id="transcript"></ol><div class="row"><button id="export">Export transcript</button><button id="clear">Clear (privacy)</button></div>
+<p class="hint">No transcript is stored on a server by this app. Clear it at the end of every visit.</p></section>
+</main><footer>Built for Sign-Speak IRIS 5 Hackathon · Mock mode is clearly labeled and is not a real translation.</footer><script src="app.js"></script></body></html>

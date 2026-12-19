@@ -1,0 +1,14 @@
+const $=id=>document.getElementById(id);let stream,recorder,chunks=[],clip=null,items=[];
+const phrases=['How can I help you today?','Please show your ID.','Do you have an appointment?','Where does it hurt?','Please wait here.','A staff member is coming.','Do you need an interpreter?','Thank you.'];
+phrases.forEach(p=>{const b=document.createElement('button');b.textContent=p;b.onclick=()=>staff(p);$('phrases').append(b)});
+function add(speaker,text){items.push({time:new Date().toLocaleTimeString(),speaker,text});const li=document.createElement('li');li.textContent=`${speaker}: ${text}`;$('transcript').append(li)}
+function staff(text){$('big').textContent=text;add('Staff',text);if('speechSynthesis' in speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(text))}
+$('speak').onclick=()=>{if($('reply').value.trim())staff($('reply').value.trim())};
+fetch('/api/health').then(r=>r.json()).then(h=>$('mode').textContent=h.mode==='live'?'LIVE IRIS 5':'MOCK DEMO — add API key');
+$('startCam').onclick=async()=>{stream=await navigator.mediaDevices.getUserMedia({video:{width:1280,height:720},audio:false});$('cam').srcObject=stream;$('record').disabled=false};
+$('record').onclick=()=>{if(recorder?.state==='recording'){recorder.stop();$('record').textContent='● Record sign clip';return}chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=()=>{clip=new Blob(chunks,{type:recorder.mimeType});$('translate').disabled=false;$('caption').textContent='Clip ready. Press translate.'};recorder.start();$('record').textContent='■ Stop recording'};
+$('upload').onchange=e=>{clip=e.target.files[0];$('translate').disabled=!clip};
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader;r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+$('translate').onclick=async()=>{$('caption').textContent='Translating…';const payload=clip?await b64(clip):'';const r=await fetch('/api/recognize',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({payload,model:$('model').value,name:clip?.name||'camera'})});const d=await r.json();const text=d.captions?.map(c=>c.text).join(' ')||d.error||'No caption returned';$('caption').textContent=(d.mode==='mock'?'[MOCK] ':'')+text;$('urgency').textContent=d.urgency==='urgent'?'⚠ URGENT: alert staff now':d.urgency==='attention'?'Needs attention':'';add('Customer (ASL→English)',text)};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([items.map(i=>`[${i.time}] ${i.speaker}: ${i.text}`).join('\n')],{type:'text/plain'}));a.download='signbridge-transcript.txt';a.click()};
+$('clear').onclick=()=>{items=[];$('transcript').innerHTML='';$('caption').textContent='Cleared.';$('big').textContent='How can I help you today?'};
