@@ -1,5 +1,9 @@
 export const MODELS=['iris.5.glimpse','iris.5.glance','iris.5.view','iris.5.gaze'];
 export function normalizePrediction(data){
+ const direct=data?.text||data?.translation||data?.caption;
+ if(typeof direct==='string'&&direct) return [{text:direct,confidence:data.confidence??null,start:null,end:null,finished:true,feedbackId:data.id||null}];
+ const segs=data?.segments||data?.captions||data?.phrases;
+ if(Array.isArray(segs)&&segs.length) return segs.map(r=>({text:String(r.text||r.translation||r.caption||''),confidence:r.confidence??null,start:r.start??r.start_sec??null,end:r.end??r.end_sec??null,finished:true,feedbackId:null})).filter(r=>r.text);
  const rows=data?.prediction?.flat?.(2)||data?.prediction||[];
  const flat=[]; const walk=x=>{if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object')flat.push(x)};
  walk(rows);
