@@ -5,8 +5,10 @@
 - API use: POST /v1/sign/translations (Bearer secret key), IRIS 5 selectable model, hint, captions/confidence; legacy /recognize-sign supported.
 - Try it: https://vunguyet.github.io/signbridge-counter/ (static replay, labeled); local `npm start` (mock labeled) / with SIGN_SPEAK_API_KEY for live v1.
 - Verification: https://github.com/vunguyet/signbridge-counter (MIT)
-- Video: demo/signbridge-demo.mp4 (1:28 captioned slides; upload before submitting)
-- Live status: registered, $100 credit active; live caption NOT yet verified (approval for authenticated call timed out 2026-12-19). Do not submit claiming live until verified.
+- Video: demo/signbridge-demo.mp4 (1:28 captioned slides; YouTube upload pending parent browser)
+- Title: SignBridge Counter — two-way Deaf reception counter
+- Final fields ready except Video URL.
+- Live status: VERIFIED 2026-12-20. iris-continuous.mp4 via iris.5.glance returned "Yesterday was so cold, but today it felt like summer. The weather couldn't decide." confidence 0.998, no 402. See docs/METRICS.md.
 
 ## Video script (≤3:00)
 0:00 Problem at a clinic counter, no interpreter.

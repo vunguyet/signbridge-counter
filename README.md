@@ -20,4 +20,4 @@ Server-side proxy keeps the API key off the browser. Default v1: `POST https://a
 Large text, keyboard focus rings, aria-live captions, phrase cards for common counter exchanges, no server-side transcript storage, one-click clear. Video is sent only on explicit Translate press. Use only with signer consent.
 
 ## Status
-Mock mode and tests (4/4) verified locally. Hackathon registration confirmed and $100 API credit activated 2026-12-19. Live caption verification is pending a fresh approval for the authenticated API call, so no live caption is claimed yet. Static demo replay: https://vunguyet.github.io/signbridge-counter/
+Mock tests 4/4. Registration + $100 credit 2026-12-19. Live verified 2026-12-20: iris.5.glance caption "Yesterday was so cold, but today it felt like summer. The weather couldn't decide." confidence 0.998 (docs/METRICS.md). Static demo replay: https://vunguyet.github.io/signbridge-counter/
